@@ -11,6 +11,7 @@ main{max-width:960px;margin:0 auto;padding:16px 16px 56px;display:flex;flex-dire
 h1{margin:0;font:italic 500 clamp(30px,6vw,48px)/1.1 var(--display);text-align:center}
 h2{margin:12px 0 0;font:italic 500 28px var(--display)}
 p{margin:0;color:var(--muted);text-align:center;min-height:1.4em}
+#meaning{font:italic 500 clamp(20px,3.4vw,26px)/1.35 var(--display);color:var(--accent);max-width:34em;min-height:2.7em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
 #stage{width:100%;height:68vh;min-height:360px;position:relative}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
@@ -84,6 +85,40 @@ const FLOWERS=[
  ["Tulip","tulip",195,20,["red","pink","yellow","purple","white","orange"],"Perfect love"],
  ["Zinnia","radial",180,21,["coral","magenta","orange","yellow","red"],"Lasting friendship",{n:16,w:.4,rings:4,notch:.08,eye:"#8a3a10",eyeSize:.17}]
 ].map(([name,type,size,count,colors,meaning,o={}])=>({name,type,size,count,colors,meaning,o,id:name.toLowerCase().replace(/[^a-z]+/g,"-")}));
+
+/* one line of praise for each flower, drawn from its meaning */
+const QUOTES={
+ "Anemone": "You are worth every bit of the waiting, and the world leans in to see what you'll do next.",
+ "Aster": "Your patience is quiet magic, and your charm needs no effort at all.",
+ "Baby's Breath": "There is a rare, gentle goodness in you that makes everything around you softer.",
+ "Camellia": "To know you is to admire you, a little more each day.",
+ "Carnation": "You are endlessly fascinating, with layer after lovely layer to discover.",
+ "Cherry Blossom": "Every new beginning looks beautiful when you are the one stepping into it.",
+ "Chrysanthemum": "You carry joy so naturally. May it stay with you all your long, bright life.",
+ "Cosmos": "You bring calm to the chaos, as if the whole universe settles around you.",
+ "Daffodil": "You are proof that bright days return, because you bring them with you.",
+ "Dahlia": "Your elegance isn't something you wear. It is simply who you are.",
+ "Daisy": "Your honest, open heart is the most refreshing thing in any room.",
+ "Forget-me-not": "You are the kind of person people carry with them long after goodbye.",
+ "Gerbera": "Your laughter is pure sunshine, and everyone near you gets to feel warm.",
+ "Hibiscus": "Delicate and bold at once, you make beauty look like courage.",
+ "Hydrangea": "The world has so much to thank you for, more than it ever says aloud.",
+ "Iris": "Your wisdom runs deep, and your words have a way of lighting the path.",
+ "Jasmine": "You move through life with a grace that lingers, like a sweet evening breeze.",
+ "Lavender": "Your presence is peace itself. People breathe easier beside you.",
+ "Lily": "Your heart is clear and kind, and it shines through everything you do.",
+ "Lotus": "Whatever the waters, you rise, more radiant than before.",
+ "Magnolia": "You stand with quiet dignity, strong, graceful and impossible to overlook.",
+ "Marigold": "You are warmth in human form, golden on even the greyest day.",
+ "Orchid": "There is no one quite like you. Rare is only the beginning of it.",
+ "Peony": "May good fortune bloom around you as generously as your own kindness.",
+ "Poppy": "You deserve soft rest and sweet dreams, for all the brightness you give.",
+ "Ranunculus": "Your charm is radiant, and it only grows as more of you unfolds.",
+ "Rose": "You are easy to adore, and every petal of you is worth celebrating.",
+ "Sunflower": "You turn toward the light, and somehow become it for everyone else.",
+ "Tulip": "You are perfectly, wonderfully you, and that is the loveliest thing to be.",
+ "Zinnia": "A friend like you is a lasting colour in someone's life."
+};
 
 const canvas=document.getElementById("c"), ctx=canvas.getContext("2d");
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -272,7 +307,7 @@ const $=id=>document.getElementById(id);
 function button(text,onclick){const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=onclick;return b}
 function show(f,col){
   flower=f;color=col||f.colors[0];build();redraw();
-  $("name").textContent=f.name;$("meaning").textContent=`Often given for: ${f.meaning.toLowerCase()}`;
+  $("name").textContent=f.name;$("meaning").textContent=`“${QUOTES[f.name]}”`;
   canvas.setAttribute("aria-label",`A bouquet of ${color} ${f.name}`);
   $("colors").replaceChildren(...f.colors.map(c=>{const b=button("",()=>show(f,c));b.className="swatch";b.style.background=C[c][1];b.title=c;b.setAttribute("aria-label",c);b.setAttribute("aria-pressed",c===color);return b}));
   for(const b of $("list").children)b.setAttribute("aria-pressed",b.dataset.id===f.id);
